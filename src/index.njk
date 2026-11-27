@@ -1,0 +1,10 @@
+---
+layout: base.njk
+---
+<h1>Hi, I'm Saif.</h1>
+<p>This is my corner of the internet. Edit this text in <code>src/index.njk</code>.</p>
+
+<h2>Recent posts</h2>
+{% set posts = collections.posts | limit(5) %}
+{% include "postlist.njk" %}
+<p><a href="/blog/">All posts →</a></p>
