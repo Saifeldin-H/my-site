@@ -33,7 +33,21 @@
     {{ content | safe }}
   </main>
   <footer>
-    <span class="prompt">&gt;</span> © {{ build.year }} {{ site.title }} <span class="cursor" aria-hidden="true">▮</span>
+    <ul class="links">
+      <li><a class="email" href="#" data-u="saifeldin40" data-d="gmail.com">saifeldin40 [at] gmail [dot] com</a></li>
+      <li><a href="https://github.com/Saifeldin-H" rel="me">GitHub</a></li>
+      <li><a href="https://scholar.google.com/citations?user=tgnpci0AAAAJ&amp;hl=en" rel="me">Google Scholar</a></li>
+      <li><a href="https://www.linkedin.com/in/sh-1337-sh/" rel="me">LinkedIn</a></li>
+    </ul>
+    <p><span class="prompt">&gt;</span> © {{ build.year }} {{ site.title }} <span class="cursor" aria-hidden="true">▮</span></p>
   </footer>
+  <script>
+    // Build the email link in the browser, so the plain address is not in the HTML.
+    document.querySelectorAll("a.email").forEach(function (a) {
+      var addr = a.dataset.u + "@" + a.dataset.d;
+      a.href = "mailto:" + addr;
+      a.textContent = addr;
+    });
+  </script>
 </body>
 </html>
