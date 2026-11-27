@@ -103,7 +103,9 @@ nav a:hover, nav a:focus-visible { color: var(--bg); background: var(--accent); 
 .avatar figcaption { color: var(--muted); font-size: 0.85rem; margin-top: 0.4rem; }
 .kicker { color: var(--accent); margin: 0; }
 .intro h1 { margin: 0.3rem 0 0.8rem; }
-.bio { margin: 0; }
+.bio { margin: 0 0 0.6rem; }
+.bio:last-child { margin-bottom: 0; }
+.avatar img { image-rendering: auto; }
 .placeholder { color: var(--muted); border-left: var(--px) dashed var(--muted); padding-left: 0.75rem; }
 
 /* Post list */
