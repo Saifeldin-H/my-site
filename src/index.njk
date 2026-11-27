@@ -1,10 +1,24 @@
 ---
 layout: base.njk
+title: Home
 ---
-<h1>Hi, I'm Saif.</h1>
-<p>This is my corner of the internet. Edit this text in <code>src/index.njk</code>.</p>
+<section class="hero panel">
+  {# PLACEHOLDER: replace src with saif's photo, e.g. /img/avatar.jpg #}
+  <figure class="avatar">
+    <img src="/img/avatar-placeholder.svg" alt="Placeholder avatar (photo to come)" width="160" height="160">
+    <figcaption>[ photo placeholder ]</figcaption>
+  </figure>
+  <div class="intro">
+    <p class="kicker">&gt; whoami</p>
+    <h1>Hi, I'm Saif.</h1>
+    {# PLACEHOLDER: replace with saif's bio #}
+    <p class="bio placeholder">[ Bio placeholder ] A short bio goes here: what I build, what I am learning, and what this site is for. Edit it in <code>src/index.njk</code>.</p>
+  </div>
+</section>
 
-<h2>Recent posts</h2>
-{% set posts = collections.posts | limit(5) %}
-{% include "postlist.njk" %}
-<p><a href="/blog/">All posts →</a></p>
+<section class="panel">
+  <h2>Recent posts</h2>
+  {% set posts = collections.posts | limit(5) %}
+  {% include "postlist.njk" %}
+  <p><a href="/blog/">All posts →</a></p>
+</section>
