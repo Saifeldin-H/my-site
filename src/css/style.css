@@ -157,3 +157,62 @@ footer { margin-top: 3.5rem; text-align: center; }
   .posts li::before { display: none; }
   .posts time { flex: none; }
 }
+
+/* Wandering pixel sprites (decorative, behind the content) */
+.topbar, main, footer { position: relative; z-index: 1; }
+.sprites { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.sprite { position: absolute; display: block; }
+.sprite img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+
+/* Bob or flap in place (stepped, for a frame-by-frame feel) */
+.sprite img { animation: bob 0.8s steps(2) infinite; }
+@keyframes bob { 50% { transform: translateY(-4px); } }
+.s-bat img, .s-bat2 img { animation: flap 0.4s steps(2) infinite; }
+@keyframes flap { 50% { transform: scaleY(0.55); } }
+.s-spark1 img, .s-spark2 img { animation: twinkle 1.2s steps(3) infinite; }
+@keyframes twinkle { 33% { opacity: 0.3; transform: scale(0.6); } 66% { opacity: 1; transform: scale(1.2); } }
+.s-slime img { animation: squish 0.9s steps(2) infinite; transform-origin: bottom; }
+@keyframes squish { 50% { transform: scale(1.15, 0.8); } }
+
+/* Paths across the viewport */
+.s-bat    { width: 48px; animation: path-a 26s linear infinite; }
+.s-bat2   { width: 36px; animation: path-b 34s linear infinite -12s; }
+.s-potion { width: 32px; animation: path-c 40s ease-in-out infinite; }
+.s-slime  { width: 44px; bottom: 12px; animation: crawl 48s linear infinite; }
+.s-orb    { width: 28px; animation: path-d 30s ease-in-out infinite -8s; }
+.s-spark1 { width: 20px; left: 8vw;  top: 30vh; animation: drift 9s steps(6) infinite; }
+.s-spark2 { width: 16px; right: 9vw; top: 62vh; animation: drift 11s steps(6) infinite -4s; }
+
+@keyframes path-a {
+  0%   { transform: translate(-10vw, 12vh); }
+  25%  { transform: translate(30vw, 4vh); }
+  50%  { transform: translate(65vw, 18vh); }
+  75%  { transform: translate(95vw, 8vh); }
+  100% { transform: translate(110vw, 14vh); }
+}
+@keyframes path-b {
+  0%   { transform: translate(110vw, 70vh) scaleX(-1); }
+  33%  { transform: translate(70vw, 55vh) scaleX(-1); }
+  66%  { transform: translate(30vw, 78vh) scaleX(-1); }
+  100% { transform: translate(-10vw, 60vh) scaleX(-1); }
+}
+@keyframes path-c {
+  0%, 100% { transform: translate(4vw, 80vh) rotate(-8deg); }
+  50%      { transform: translate(8vw, 20vh) rotate(8deg); }
+}
+@keyframes path-d {
+  0%, 100% { transform: translate(90vw, 25vh); }
+  25%      { transform: translate(84vw, 45vh); }
+  50%      { transform: translate(92vw, 70vh); }
+  75%      { transform: translate(86vw, 40vh); }
+}
+@keyframes crawl {
+  0%   { transform: translateX(-60px); }
+  100% { transform: translateX(calc(100vw + 60px)); }
+}
+@keyframes drift { 50% { transform: translate(10px, -14px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sprite, .sprite img { animation: none !important; }
+  .s-bat, .s-bat2, .s-potion, .s-orb, .s-slime { display: none; }
+}
